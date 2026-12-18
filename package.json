@@ -1,0 +1,23 @@
+{
+  "name": "bazaar-marketplace",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Multi-vendor marketplace (MERN) - Phase 1: free for sellers",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "setup:env": "node scripts/setup-env.js",
+    "predev": "npm run setup:env",
+    "dev": "concurrently -n api,web -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "preseed": "npm run setup:env",
+    "seed": "npm --prefix server run seed",
+    "seed:force": "npm --prefix server run seed -- --force",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "prettier": "^3.10.3"
+  }
+}
